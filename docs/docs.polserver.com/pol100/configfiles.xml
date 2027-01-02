@@ -886,7 +886,7 @@ Commands
     [CMD...]
 }
 </structure>
-    <explain>'letter' is case sensative, so 'a' can run a different script than 'A'. And '^A' is activated with CTRL-A</explain>
+    <explain>'letter' is case sensitive, so 'a' can run a different script than 'A'. And '^A' is activated with CTRL-A</explain>
     <explain>'script' must be placed in /scripts/console.</explain>
     <explain>'?' is the help command - it prints the descriptions of all the other console commands.</explain>
     <explain>The number keys (0-9) are reserved for the shutdown scripts (after a certain delay)</explain>
@@ -1758,7 +1758,7 @@ Armor (objtype)
     <explain>Item Create, Destroy, Snoop, and Control scripts are in pkg format or in scripts/control. Method scripts must be packaged.</explain>
     <explain>Container scripts are in pkg format, or in scripts/control</explain>
     <explain>RequiresAttention 1 causes container gumps to close when you move, or to unhide you if the item is used.</explain>
-    <explain>StackingIgnoresCProps is a space-delimited list of case-sensative CProp names that are ignored when stacking 2 of this item objtype. See also stacking.cfg for a global list.</explain>
+    <explain>StackingIgnoresCProps is a space-delimited list of case-sensitive CProp names that are ignored when stacking 2 of this item objtype. See also stacking.cfg for a global list.</explain>
     <explain>Attackable makes the item a valid combat target: Needs client version 7.x. It can be engaged like a mobile (attack packet or doubleclick while in warmode), takes damage against its HP/MaxHP. A ControlScript (when enabled) receives SYSEVENT_DAMAGED, SYSEVENT_ENGAGED, SYSEVENT_DISENGAGED and SYSEVENT_OPPONENT_MOVED like an npc does. Without a ControlScript the item is destroyed once its hp reach 0, otherwise its up to the script. Only items lying toplevel in the world are attackable: picking an item up, moving it into a container, equipping it or moving it to another realm disengages every opponent attacking it. Attackable items do not stack.</explain>
     <explain>Desc: the single-click description. The core formats it before sending: if the item's amount is not 1 the amount is prepended ("5 "), otherwise "a " or "an " may be prepended from the graphic's tiledata flags (see UseTileFlagPrefix in servspecopt.cfg), and NameSuffix is appended after a space. An empty Desc falls back to the description in the tiledata, and a name assigned by a script is formatted the same way.</explain>
     <explain>Desc pluralization: a '%' marks where the singular and plural forms of the description differ, so one entry serves both. Four forms are recognized. 'feather' - no '%' at all, so the core appends a plain "s" whenever the amount is not 1, giving "5 feathers". 'feather%s' - everything after the '%' is the plural part, used only when the amount is not 1. 'banana%s%' - the plural part ends at the second '%', so more text may follow it. 'pil%es/e% of hides' - plural part, '/', singular part, '%', then the rest, giving "pile of hides" and "5 piles of hides". Use one of the '%' forms for any word that does not simply take "s": a Desc of 'box' renders as "5 boxs", where 'bo%xes/x%' renders "box" and "5 boxes".</explain>
@@ -1785,7 +1785,7 @@ Stacking
     IgnoreCprops  [(propname1) [(propname2)]...]  //space delimited
 }
 </structure>
-    <explain>propnames are space-delimited, and are case-sensative.</explain>
+    <explain>propnames are space-delimited, and are case-sensitive.</explain>
     <explain>This config may be packaged, so it's a good idea to only specify the cprops in the package which "belong" to that package.</explain>
 </cfgfile>
 

@@ -1927,7 +1927,7 @@ members: structure.x,structure.y,structure.z,structure.realm - containing the lo
   <prototype>EraseObjProperty( object, propname )</prototype>
   <parameter name="object" value="UObject Reference" />
   <parameter name="propname" value="String" />
-  <explain>Removes a property from the custom-property ("cprop") list of an object. propertyname is case-sensative</explain>
+  <explain>Removes a property from the custom-property ("cprop") list of an object. propertyname is case-sensitive</explain>
   <return>1 if the property was erased or did not exist.</return>
   <error>"Invalid parameter type"</error>
   <related>UObject</related>
@@ -1937,7 +1937,7 @@ members: structure.x,structure.y,structure.z,structure.realm - containing the lo
   <prototype>GetObjProperty( object, property_name )</prototype>
   <parameter name="object" value="UObject Reference" />
   <parameter name="property_name" value="String" />
-  <explain>Retrieves custom data (a "cprop") associated with an object. propertyname is case-sensative</explain>
+  <explain>Retrieves custom data (a "cprop") associated with an object. propertyname is case-sensitive</explain>
   <return>On success, the unpacked object that was saved with SetObjProperty. This could be a
        string, integer, real, array, struct, dictionary, etc.</return>
   <error>"Invalid parameter type"</error>
@@ -1950,7 +1950,7 @@ members: structure.x,structure.y,structure.z,structure.realm - containing the lo
   <parameter name="object" value="UObject Reference" />
   <parameter name="property_name" value="String" />
   <parameter name="property_value" value="a script object (could be string, int, real, array, etc)" />
-  <explain>Sets a custom data property on an object. This data will be saved with the object, for later retrieval with GetObjProperty. propertyname is case-sensative</explain>
+  <explain>Sets a custom data property on an object. This data will be saved with the object, for later retrieval with GetObjProperty. propertyname is case-sensitive</explain>
   <return>1 on success</return>
   <error>"Invalid parameter type"</error>
   <related>UObject</related>
@@ -1959,7 +1959,7 @@ members: structure.x,structure.y,structure.z,structure.realm - containing the lo
 <function name="EraseGlobalProperty">
   <prototype>EraseGlobalProperty( propname )</prototype>
   <parameter name="propname" value="String" />
-  <explain>Removes a property from the global property list. propertyname is case-sensative</explain>
+  <explain>Removes a property from the global property list. propertyname is case-sensitive</explain>
   <return>1 if the property was erased or did not exist.</return>
   <error>"Invalid parameter type"</error>
 </function>
@@ -1967,7 +1967,7 @@ members: structure.x,structure.y,structure.z,structure.realm - containing the lo
 <function name="GetGlobalProperty">
   <prototype>GetGlobalProperty( propname )</prototype>
   <parameter name="propname" value="String" />
-  <explain>Retrieves the value of a global property. propertyname is case-sensative</explain>
+  <explain>Retrieves the value of a global property. propertyname is case-sensitive</explain>
   <return>On success a script object (string, integer, real, array, etc) containing the value of the named property</return>
   <error>"Invalid parameter type"</error>
   <error>"Property not found"</error>
@@ -1977,7 +1977,7 @@ members: structure.x,structure.y,structure.z,structure.realm - containing the lo
   <prototype>SetGlobalProperty( propname, propval )</prototype>
   <parameter name="propname" value="String" />
   <parameter name="propval" value="a script object (could be string, int, real, array, etc)" />
-  <explain>Sets the value of a global property. propertyname is case-sensative</explain>
+  <explain>Sets the value of a global property. propertyname is case-sensitive</explain>
   <return>1 on success</return>
   <error>"Invalid parameter type"</error>
 </function>

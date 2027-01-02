@@ -33,7 +33,9 @@
 <class name="UObject">
 <child>Character</child>
 <child>Item</child>
-<explain>The base UO Object class</explain>
+<explain>The base class of every object in the game world: items (containers, weapons, doors, houses, boats, ...) and mobiles (players and NPCs). Its members and methods work on all of them.</explain>
+<explain>A script does not get a plain UObject. It holds a reference to a derived class, such as Item, Character or NPC. Use isa() to find out which.</explain>
+<explain>The property methods (getprop, setprop, eraseprop, propnames) handle custom properties (CProps): named values that scripts store on an object and that are saved with it. A property whose name starts with # is not saved. The uo.em functions GetObjProperty, SetObjProperty, EraseObjProperty and GetObjPropertyNames do the same.</explain>
 <member mname="x" type="Integer" access="r/o">x coordinate</member>
 <member mname="y" type="Integer" access="r/o">y coordinate</member>
 <member mname="z" type="Integer" access="r/o">z coordinate</member>
@@ -43,15 +45,15 @@
 <member mname="graphic" type="Integer" access="r/w">art id number</member>
 <member mname="serial" type="Integer" access="r/o">unique object identifier</member>
 <member mname="color" type="Integer" access="r/w">color value (0 to 0xFFF)</member>
-<member mname="facing" type="Integer" access="r/w">facing or the object (meaningful for mobiles and light-emitting items) range 0-127</member>
+<member mname="facing" type="Integer" access="r/w">facing of the object (meaningful for mobiles and light-emitting items) range 0-127</member>
 <member mname="height" type="Integer" access="r/o">height of the graphic as defined in tiledata.mul</member>
 <member mname="dirty" type="Boolean" access="r/o">This is set when anything on the object changes, and cleared on world save</member>
 <member mname="weight" type="Integer" access="r/o">weight of the graphic as defined in tiledata.mul</member>
 <member mname="multi" type="Multi" access="r/o">MultiRef for the Multi the object is on, or 0 if it is not on one. Returns an error for an object that has no place of its own in the world - an item in a container, worn, on a cursor, or in a storage area - since such an item is wherever the thing holding it is. Walk up .container to ask about that.</member>
-<member mname="specific_name" type="Boolean" access="r/o">Set if a specific name is set, otherwise like itemdesc name false.</member>
+<member mname="specific_name" type="Boolean" access="r/o">true if the object has a name of its own, false if an item uses the name from itemdesc.cfg</member>
 
 <method proto="propnames()" returns="Array">Returns an array of property name strings.</method>
-<method proto="isa(POLCLASS_*)" returns="boolean">True if the derived class is the same as the passed class type (see uo.em for all constants)</method>
+<method proto="isa(POLCLASS_*)" returns="boolean">True if the object is of the passed class or of a class derived from it: a Weapon is also POLCLASS_EQUIPMENT, POLCLASS_ITEM and POLCLASS_UOBJECT. See uo.em for all constants.</method>
 <method proto="getprop(string propname)" returns="script object/error">Returns an unpacked script object (i.e. int,string,array,etc)</method>
 <method proto="setprop(string propname, object propval)" returns="true/error">Sets a packable object to a property.</method>
 <method proto="eraseprop(string propname)" returns="true/error">Erases the property named 'propname'.</method>
@@ -69,7 +71,7 @@
 <explain>Represents a physical item in the world.</explain>
 <member mname="amount" type="Integer" access="r/o">stack size</member>
 <member mname="layer" type="Integer" access="r/o">equipment layer</member>
-<member mname="container" type="Item" access="r/o">item contained in</member>
+<member mname="container" type="Item" access="r/o">the container the item is in, or 0 if it is in none</member>
 <member mname="usescript" type="String" access="r/w">double-click action script. set to empty string for itemdesc.cfg default script.</member>
 <member mname="equipscript" type="String" access="r/w">script run when item equipped on a character</member>
 <member mname="unequipscript" type="String" access="r/w">script run when item unequipped</member>
@@ -165,7 +167,7 @@
 
 <class name="Map">
 <parent>Item</parent>
-<explain>A Map item that shows a a map image in a gump when double clicked.</explain>
+<explain>A Map item that shows a map image in a gump when double clicked.</explain>
 <member mname="xeast" type="Integer" access="r/w">east gump edge (world coord)</member>
 <member mname="xwest" type="Integer" access="r/w">west gump edge (world coord)</member>
 <member mname="ynorth" type="Integer" access="r/w">north gump edge (world coord)</member>
@@ -704,7 +706,7 @@ Checks are made in the order above.</member>
 
 
 <class name="Dictionary">
-<explain>Data structure for key-&gt;value pairs (i.e."associative array"). Keys may be intgers, strings, reals, booleans, mobrefs, or itemrefs. A boolean key is distinct from 0 and 1.
+<explain>Data structure for key-&gt;value pairs (i.e."associative array"). Keys may be integers, strings, reals, booleans, mobrefs, or itemrefs. A boolean key is distinct from 0 and 1.
 An entry with a key of any other type is left out of a dictionary literal and of the result of unpack(). Lookup, insert(), erase() and exists() return an error for such a key.
 Declare with var d := dictionary.
 Pre-intialize with var d := dictionary { "abx" -&gt; 72, "xyz" -&gt; 32 };</explain>
@@ -791,7 +793,7 @@ Note that functional methods (find, findIndex, filter, map, reduce) will return 
 
 
 <class name="AuxConnection">
-<explain>An object passed to an Aux Service Script that allows the script to transmit and recieve packed data over a TCP/IP port. use wait_for_event() in the service script to recieve data. </explain>
+<explain>An object passed to an Aux Service Script that allows the script to transmit and receive packed data over a TCP/IP port. use wait_for_event() in the service script to receive data. </explain>
 <member mname="ip" type="String" access="r/o">Originating IP on the AuxConnection Pipe</member>
 
 <method proto="transmit(object o)" returns="error/0">Transmits the packable object 'o' over the Aux connection. If the connection script has the AUXSVC_ASSUME_STRING script option, then the parameter object <code>o</code> is sent as a string and not unpacked. If the Aux Connection was created with the ignore_line_breaks option, then a CRLF will not be appended to the message. </method>

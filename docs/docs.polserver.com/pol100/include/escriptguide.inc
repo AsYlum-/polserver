@@ -1551,8 +1551,9 @@ etc. </p>
 <p>POL uses a class hierarchy to allow inherited properties between objects.
 For example, in the UO world, everything in the world has an x, y, and z
 coordinate property. This include both items on the ground, and mobiles (NPCs or
-characters). You can see from the Object Reference Chart (Appendix A) that both
-the Mobile object and Item object are children of the UObject Class. Notice in
+characters). You can see from the <?php $ext = $offline ? 'html' : 'php'; ?>
+<a href="objref.<?=$ext?>">Object Reference</a> that both
+the Character object and Item object are children of the UObject Class. Notice in
 the UObject class that there are a number of properties, including x y z,
 serial, objtype, color, etc. These properties are inherited by all the other
 class objects under UObject in the tree, thereby implicitly granting all these
@@ -1574,7 +1575,7 @@ were able to write to character.dead or character.acct (account)!</p>
 <p>See the POL documenation for the object heirarchy for more information about
 built-in properties and methods.</p>
 
-<p>Please refer to the POL Object Reference Chart for all the details.</p>
+<p>Please refer to the <a href="objref.<?=$ext?>">Object Reference</a> for all the details.</p>
 
 <!-- ====================================================================== -->
 
@@ -1582,7 +1583,7 @@ built-in properties and methods.</p>
 <h3 id="chap7a">Much Ado about CProps and Stupid Chapter Names</h3>
 
 <p>CProps (Custom Properties) are what makes scripting with eScript so flexible.
-In addition to all the built-in properties in Appendix A, CProps let you store
+In addition to all the built-in properties in the Object Reference, CProps let you store
 arbitrary amounts of arbitrary data to any object. This data can be stored by
 any script and recalled by any script that has a reference to that object. You
 can store any type of data: string, integer, real, arrays. You should be able to
@@ -1650,8 +1651,8 @@ SetObjProperty(object, property_name_string, property_value);</pre></div>
 <div class="doc-guide-pre">
 <pre>EraseObjProperty(object, property_name_string);</pre></div>
 
-<p>Erases the CProp "property_name_string" that is stored on "object". If that
-CProp was not found, returns an error.</p>
+<p>Erases the CProp "property_name_string" that is stored on "object". Returns
+1, also when there is no such CProp.</p>
 
 <p>Now, let's write some code that will store the player's position after s/he
 dies. The script that is run when a player dies is /scripts/misc/chrdeath.src.
