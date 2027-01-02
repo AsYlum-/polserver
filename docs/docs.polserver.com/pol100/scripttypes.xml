@@ -524,7 +524,7 @@ endprogram</example>
     <schedtype>Run To Completion</schedtype>
     <def_prio>critical</def_prio>
     <whencalled>When the item is being unequipped by character, either by client dragging or script function.</whencalled>
-    <wherelives>The 'program' in a unequiptest.src file in /scripts/misc and in any package. Every one of them is called, and all must return true.</wherelives>
+    <wherelives>The 'program' in an unequiptest.src file in /scripts/misc and in any package. Every one of them is called, and all must return true.</wherelives>
     <todefine></todefine>
     <explain>This script allows side effects to be triggered as a result of the item being unequipped by a character.</explain>
     <explain>This script is common for all items, and is called for each. useful for unequip checks that are the same for all items, so the code does not need to be replicated in all UnEquipScripts.</explain>
@@ -559,7 +559,7 @@ endprogram</example>
     <schedtype>Run To Completion</schedtype>
     <def_prio>critical</def_prio>
     <whencalled>When the item is being equipped by character, either by client dragging or script function.</whencalled>
-    <wherelives>The 'program' in a equiptest.src file in /scripts/misc and in any package. Every one of them is called, and all must return true.</wherelives>
+    <wherelives>The 'program' in an equiptest.src file in /scripts/misc and in any package. Every one of them is called, and all must return true.</wherelives>
     <todefine></todefine>
     <explain>This script allows side effects to be triggered as a result of the item being equipped by a character.</explain>
     <explain>This script is common for all items, and is called for each. useful for equip checks that are the same for all items, so the code does not need to be replicated in all EquipScripts.</explain>

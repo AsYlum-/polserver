@@ -105,7 +105,6 @@ endforeach</code></explain>
     <return>CmdLevelName or Error</return>
 	<error>"Invalid parameter type."</error>
     <error>"Could not find a command level with that alias."</error>
-    <error>"Could not find a command level with that alias."</error>
 	<relatedcfg>cmds.cfg</relatedcfg>
   </function>
 

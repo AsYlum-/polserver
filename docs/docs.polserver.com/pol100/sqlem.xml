@@ -17,6 +17,8 @@ On Linux you must have the MySQL headers and libraries installed.</filedesc>
   <explain>Connects to DMBS.</explain>
   <return>Connection on success</return>
   <error>"Invalid parameters"</error>
+  <error>"Insufficient memory"</error>
+  <error>The error text of the SQL server</error>
   <error>"Script can't be blocked" when called from a run-to-completion script</error>
 </function>
 
@@ -76,6 +78,7 @@ On Linux you must have the MySQL headers and libraries installed.</filedesc>
   <explain>Select a database to perform queries on.</explain>
   <return>1 on success</return>
   <error>"Invalid parameters"</error>
+  <error>The error text of the SQL server</error>
   <error>"Script can't be blocked" when called from a run-to-completion script</error>
 </function>
 
@@ -104,6 +107,7 @@ On Linux you must have the MySQL headers and libraries installed.</filedesc>
   <explain>Returns escaped string on success</explain>
   <return>String on success, Error otherwise</return>
   <error>"Invalid parameters"</error>
+  <error>"failed to escape string"</error>
 </function>
 
 </ESCRIPT>

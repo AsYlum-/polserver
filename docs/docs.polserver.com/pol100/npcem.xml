@@ -276,7 +276,8 @@ const FACE_FORCE := 0x1;</code></explain>
     <explain>Set your opponent.  If you are in range (or are carrying a projectile weapon and have LOS), you will attack. If a player character is connected, the NPC will highlight.</explain>
 	<explain>Implicitly sets war mode.</explain>
 	<explain>pass 0 to clear the opponent.</explain>
-	<return>1 on successful set, 0 when the opponent was cleared</return>
+	<return>1 on successful set</return>
+	<error>"Serial refers to an Item, or is zero" when 0 was passed. The opponent is cleared all the same.</error>
 	<error>"Invalid parameter" when the object is an item that cannot be attacked</error>
 	<related>Character</related>
 	<related>NPC</related>
