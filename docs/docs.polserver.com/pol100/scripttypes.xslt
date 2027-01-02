@@ -65,7 +65,7 @@
 										</th>
 									</tr>
 									<tr>
-										<th align="center" colspan="2">
+										<th align="center" colspan="2" style="white-space: pre-line">
 											<xsl:value-of select="prototype"/>
 										</th>
 									</tr>
